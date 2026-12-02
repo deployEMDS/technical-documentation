@@ -204,3 +204,34 @@ This result should not be interpreted as part of the original Phase 1 / Phase 2 
 
 The score applies to the assessed CaaS deployment. The on-premise result
 remains TBD for a separate assessment.
+
+### Results: protoEMDS Federated Catalogue
+
+#### Assessment
+
+On 2026-12-02, we compared two Provider A offers named
+**Flanders catalogue integration test**. We checked **Asset Properties**
+and **Additional Mobility Properties** in the connector's **Catalog Browser**.
+We then opened both cards in the signed-in protoEMDS Federated Catalogue.
+
+| Field | Provider A source | Federated catalogue |
+| --- | --- | --- |
+| Title, description and publisher | Both offers showed the same values. | The detail page showed the same values. |
+| Spatial coverage and mobility theme | Both offers showed **Belgium** and **Other**. | The detail page showed the codes for **Belgium** and **Other**. |
+| Version | Neither offer showed a version. | The detail page showed `1.0.0`. We did not confirm where this value came from. |
+| Quality description | Only `fla01-quality-test-asset-01` showed a quality description. | The shared detail page did not show a quality description. |
+
+The [API listing](../test_3_1_1_1/result_protoemds_final_stack.md#api-results)
+returned both asset IDs. The shared detail request returned only
+`fla01-cat-test-asset-01`. This is the offer without a quality description
+at the source. The direct lookup by asset ID returned `500`. We could not
+check whether the federated catalogue kept the other offer's quality information.
+
+The detail page displayed the mobility theme. We found no filter for
+mobility theme or quality information. A search for the full **Other**
+theme code returned no results.
+
+**Federated catalogue grade:** Not graded. The federated catalogue displayed
+some profile fields, but we did not verify that it kept the quality
+information or used these fields for search and listing. The connector-only
+score is unchanged.
