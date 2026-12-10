@@ -17,7 +17,7 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | Existing test ID | `4.2.1.7` |
 | Level | Technical |
 | ISO/IEC 25010 mapping | Reliability, Maintainability |
-| Owner (tentative) | Carlos (i2CAT) |
+| Owner | Rosen (GATE) |
 | Reviewer | Carlos |
 | Deployment model assessed | CaaS / IONOS-managed Kubernetes |
 | Target environment | IONOS-managed Kubernetes cluster, namespaces `edc` and `observability` |
