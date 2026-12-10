@@ -1,0 +1,80 @@
+2026-12-08T13:44:57.531238786Z [0;34mDEBUG 2026-12-08T13:44:57.530679133 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:44:57.539240805Z [0;34mDEBUG 2026-12-08T13:44:57.539139245 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:45:03.385415093Z [0;34mDEBUG 2026-12-08T13:45:03.385229514 DSP: Incoming CatalogRequestMessage for class org.eclipse.edc.connector.controlplane.catalog.spi.Catalog process[0m
+2026-12-08T13:45:07.530776324Z [0;34mDEBUG 2026-12-08T13:45:07.530639172 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:45:07.533985686Z [0;34mDEBUG 2026-12-08T13:45:07.533897421 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:45:17.530776025Z [0;34mDEBUG 2026-12-08T13:45:17.530634586 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:45:17.534486076Z [0;34mDEBUG 2026-12-08T13:45:17.534392109 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:45:27.530846214Z [0;34mDEBUG 2026-12-08T13:45:27.530675972 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:45:27.537072781Z [0;34mDEBUG 2026-12-08T13:45:27.536808631 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:45:37.530906409Z [0;34mDEBUG 2026-12-08T13:45:37.530655469 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:45:37.534010335Z [0;34mDEBUG 2026-12-08T13:45:37.533901753 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:45:47.531062577Z [0;34mDEBUG 2026-12-08T13:45:47.530665176 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:45:47.536352825Z [0;34mDEBUG 2026-12-08T13:45:47.536237692 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:45:54.989506676Z [0;34mDEBUG 2026-12-08T13:45:54.98929667 [DataPlaneSelectorManagerImpl] DataPlaneInstance gate-dataplane is now in state AVAILABLE[0m
+2026-12-08T13:45:57.530911921Z [0;34mDEBUG 2026-12-08T13:45:57.530649725 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:45:57.537737351Z [0;34mDEBUG 2026-12-08T13:45:57.537584412 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:46:07.530834677Z [0;34mDEBUG 2026-12-08T13:46:07.530661833 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:46:07.538415247Z [0;34mDEBUG 2026-12-08T13:46:07.53831634 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:46:17.532593645Z [0;34mDEBUG 2026-12-08T13:46:17.530679772 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:46:17.536414099Z [0;34mDEBUG 2026-12-08T13:46:17.536288694 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:46:27.531356050Z [0;34mDEBUG 2026-12-08T13:46:27.530669364 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:46:27.534271276Z [0;34mDEBUG 2026-12-08T13:46:27.534165641 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:46:37.530855186Z [0;34mDEBUG 2026-12-08T13:46:37.530645374 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:46:37.534296551Z [0;34mDEBUG 2026-12-08T13:46:37.534199511 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:46:47.530843872Z [0;34mDEBUG 2026-12-08T13:46:47.53067538 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:46:47.537700066Z [0;34mDEBUG 2026-12-08T13:46:47.537545733 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:46:55.756845011Z [0;34mDEBUG 2026-12-08T13:46:55.756628436 [DataPlaneSelectorManagerImpl] DataPlaneInstance gate-dataplane is now in state AVAILABLE[0m
+2026-12-08T13:46:57.530872063Z [0;34mDEBUG 2026-12-08T13:46:57.530654977 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:46:57.535996371Z [0;34mDEBUG 2026-12-08T13:46:57.535860422 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:47:07.530829463Z [0;34mDEBUG 2026-12-08T13:47:07.530664281 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:47:07.538474387Z [0;34mDEBUG 2026-12-08T13:47:07.538374076 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:47:17.530809563Z [0;34mDEBUG 2026-12-08T13:47:17.530664545 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:47:17.539277128Z [0;34mDEBUG 2026-12-08T13:47:17.539164118 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:47:27.530912923Z [0;34mDEBUG 2026-12-08T13:47:27.530649003 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:47:27.534342405Z [0;34mDEBUG 2026-12-08T13:47:27.534251929 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:47:37.530798103Z [0;34mDEBUG 2026-12-08T13:47:37.530585039 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:47:37.535874979Z [0;34mDEBUG 2026-12-08T13:47:37.535778833 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:47:47.531045415Z [0;34mDEBUG 2026-12-08T13:47:47.530697255 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:47:47.537944656Z [0;34mDEBUG 2026-12-08T13:47:47.537821901 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:47:56.551733436Z [0;34mDEBUG 2026-12-08T13:47:56.55154795 [DataPlaneSelectorManagerImpl] DataPlaneInstance gate-dataplane is now in state AVAILABLE[0m
+2026-12-08T13:47:57.531037217Z [0;34mDEBUG 2026-12-08T13:47:57.530682917 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:47:57.542598055Z [0;34mDEBUG 2026-12-08T13:47:57.542480314 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:48:03.817320175Z [0;34mDEBUG 2026-12-08T13:48:03.817055637 [ConsumerContractNegotiationManagerImpl] ContractNegotiation fcfcc82d-0c44-4004-81b1-44a887563b00 is now in state INITIAL[0m
+2026-12-08T13:48:04.278811167Z [0;34mDEBUG 2026-12-08T13:48:04.277700727 [ConsumerContractNegotiationManagerImpl] ContractNegotiation fcfcc82d-0c44-4004-81b1-44a887563b00 is now in state REQUESTING[0m
+2026-12-08T13:48:04.294541672Z [0;34mDEBUG 2026-12-08T13:48:04.294426541 ContractNegotiation: ID fcfcc82d-0c44-4004-81b1-44a887563b00. [Consumer] send request[0m
+2026-12-08T13:48:05.154199314Z [0;34mDEBUG 2026-12-08T13:48:05.154046098 ContractNegotiation: ID fcfcc82d-0c44-4004-81b1-44a887563b00. [Consumer] send request[0m
+2026-12-08T13:48:05.170429697Z [0;34mDEBUG 2026-12-08T13:48:05.170251199 [ConsumerContractNegotiationManagerImpl] ContractNegotiation fcfcc82d-0c44-4004-81b1-44a887563b00 is now in state REQUESTED[0m
+2026-12-08T13:48:05.554578902Z [0;34mDEBUG 2026-12-08T13:48:05.554238972 DSP: Incoming ContractAgreementMessage for class org.eclipse.edc.connector.controlplane.contract.spi.types.negotiation.ContractNegotiation process: fcfcc82d-0c44-4004-81b1-44a887563b00[0m
+2026-12-08T13:48:05.833970746Z [0;34mDEBUG 2026-12-08T13:48:05.833802931 [CONSUMER] ContractNegotiation fcfcc82d-0c44-4004-81b1-44a887563b00 is now in state AGREED.[0m
+2026-12-08T13:48:06.395223625Z [0;34mDEBUG 2026-12-08T13:48:06.395018038 [ConsumerContractNegotiationManagerImpl] ContractNegotiation fcfcc82d-0c44-4004-81b1-44a887563b00 is now in state VERIFYING[0m
+2026-12-08T13:48:06.403381228Z [0;34mDEBUG 2026-12-08T13:48:06.403257253 ContractNegotiation: ID fcfcc82d-0c44-4004-81b1-44a887563b00. [consumer] send verification[0m
+2026-12-08T13:48:06.518070563Z [0;34mDEBUG 2026-12-08T13:48:06.51787678 ContractNegotiation: ID fcfcc82d-0c44-4004-81b1-44a887563b00. [consumer] send verification[0m
+2026-12-08T13:48:06.527460627Z [0;34mDEBUG 2026-12-08T13:48:06.527254903 [ConsumerContractNegotiationManagerImpl] ContractNegotiation fcfcc82d-0c44-4004-81b1-44a887563b00 is now in state VERIFIED[0m
+2026-12-08T13:48:06.636126013Z [0;34mDEBUG 2026-12-08T13:48:06.63595088 DSP: Incoming ContractNegotiationEventMessage for class org.eclipse.edc.connector.controlplane.contract.spi.types.negotiation.ContractNegotiation process: fcfcc82d-0c44-4004-81b1-44a887563b00[0m
+2026-12-08T13:48:06.751657490Z [0;34mDEBUG 2026-12-08T13:48:06.751484642 [CONSUMER] ContractNegotiation fcfcc82d-0c44-4004-81b1-44a887563b00 is now in state FINALIZED.[0m
+2026-12-08T13:48:07.530826016Z [0;34mDEBUG 2026-12-08T13:48:07.530666846 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:48:07.535735054Z [0;34mDEBUG 2026-12-08T13:48:07.535627417 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:48:17.530885041Z [0;34mDEBUG 2026-12-08T13:48:17.530658896 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:48:17.534395196Z [0;34mDEBUG 2026-12-08T13:48:17.534287457 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:48:27.530842247Z [0;34mDEBUG 2026-12-08T13:48:27.530678628 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:48:27.538929873Z [0;34mDEBUG 2026-12-08T13:48:27.538801211 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:48:29.806191124Z [0;33mWARNING 2026-12-08T13:48:29.805867681 The attribute https://w3id.org/edc/v0.0.1/ns/assetId has been deprecated in type https://w3id.org/edc/v0.0.1/ns/assetId, please use no attribute, as https://w3id.org/edc/v0.0.1/ns/contractId already provide such information[0m
+2026-12-08T13:48:29.882113811Z [0;33mWARNING 2026-12-08T13:48:29.881882175 No destination DataAddress validator has been registered for type HttpData, please register one as it is strongly recommended.[0m
+2026-12-08T13:48:29.943529640Z [0;34mDEBUG 2026-12-08T13:48:29.943191929 [TransferProcessManagerImpl] TransferProcess e8032920-10da-451e-a0aa-eb4ab0d86ca4 is now in state INITIAL[0m
+2026-12-08T13:48:29.949580774Z [0;34mDEBUG 2026-12-08T13:48:29.949438425 Transfer Process created e8032920-10da-451e-a0aa-eb4ab0d86ca4[0m
+2026-12-08T13:48:30.557444387Z [0;34mDEBUG 2026-12-08T13:48:30.55721926 [TransferProcessManagerImpl] TransferProcess e8032920-10da-451e-a0aa-eb4ab0d86ca4 is now in state PROVISIONING[0m
+2026-12-08T13:48:30.565744837Z [0;34mDEBUG 2026-12-08T13:48:30.565596678 TransferProcess: ID e8032920-10da-451e-a0aa-eb4ab0d86ca4. Provisioning[0m
+2026-12-08T13:48:30.591375698Z [0;34mDEBUG 2026-12-08T13:48:30.589901501 [TransferProcessManagerImpl] TransferProcess e8032920-10da-451e-a0aa-eb4ab0d86ca4 is now in state PROVISIONED[0m
+2026-12-08T13:48:30.602766476Z [0;34mDEBUG 2026-12-08T13:48:30.602599779 [TransferProcessManagerImpl] TransferProcess e8032920-10da-451e-a0aa-eb4ab0d86ca4 is now in state REQUESTING[0m
+2026-12-08T13:48:30.613735056Z [0;34mDEBUG 2026-12-08T13:48:30.613627995 TransferProcess: ID e8032920-10da-451e-a0aa-eb4ab0d86ca4. send transfer request to https://sofiaplan.87-106-178-203.sslip.io/api/dsp[0m
+2026-12-08T13:48:30.802473281Z [0;34mDEBUG 2026-12-08T13:48:30.802241983 TransferProcess: ID e8032920-10da-451e-a0aa-eb4ab0d86ca4. send transfer request to https://sofiaplan.87-106-178-203.sslip.io/api/dsp[0m
+2026-12-08T13:48:30.810827032Z [0;34mDEBUG 2026-12-08T13:48:30.810682958 [TransferProcessManagerImpl] TransferProcess e8032920-10da-451e-a0aa-eb4ab0d86ca4 is now in state REQUESTED[0m
+2026-12-08T13:48:32.329768752Z [0;34mDEBUG 2026-12-08T13:48:32.329561368 DSP: Incoming TransferStartMessage for class org.eclipse.edc.connector.controlplane.transfer.spi.types.TransferProcess process: e8032920-10da-451e-a0aa-eb4ab0d86ca4[0m
+2026-12-08T13:48:32.426416642Z [0;34mDEBUG 2026-12-08T13:48:32.426263043 TransferProcess e8032920-10da-451e-a0aa-eb4ab0d86ca4 is now in state STARTED[0m
+2026-12-08T13:48:35.455436812Z [0;34mDEBUG 2026-12-08T13:48:35.455113838 DSP: Incoming TransferCompletionMessage for class org.eclipse.edc.connector.controlplane.transfer.spi.types.TransferProcess process: e8032920-10da-451e-a0aa-eb4ab0d86ca4[0m
+2026-12-08T13:48:35.521019020Z [0;34mDEBUG 2026-12-08T13:48:35.520769774 TransferProcess e8032920-10da-451e-a0aa-eb4ab0d86ca4 is now in state COMPLETED[0m
+2026-12-08T13:48:37.530889041Z [0;34mDEBUG 2026-12-08T13:48:37.530736571 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:48:37.539994762Z [0;34mDEBUG 2026-12-08T13:48:37.539873974 [ExecutionManager] No WorkItems found, skipping execution[0m
+2026-12-08T13:48:47.530820373Z [0;34mDEBUG 2026-12-08T13:48:47.53065789 [ExecutionManager] Run pre-execution task[0m
+2026-12-08T13:48:47.535070158Z [0;34mDEBUG 2026-12-08T13:48:47.534938742 [ExecutionManager] No WorkItems found, skipping execution[0m
