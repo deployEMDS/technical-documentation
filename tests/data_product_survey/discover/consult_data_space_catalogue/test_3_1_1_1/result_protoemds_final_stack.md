@@ -186,3 +186,56 @@ This result should not be interpreted as part of the original Phase 1 / Phase 2 
 
 The score applies to the assessed CaaS deployment. The on-premise result
 remains TBD for a separate assessment.
+
+### Results: protoEMDS Federated Catalogue
+
+#### Catalogue results
+
+On 2026-12-02, we compared the signed-in protoEMDS Federated Catalogue
+(`/catalogue/assets`) with the live Flanders CaaS catalogues. We use
+generic participant labels in these results. Provider A is the source
+connector used in the publication and metadata tests.
+
+In Provider A's **Catalog Browser**, we entered each source connector's
+endpoint and participant ID. This shows the offers Provider A can see.
+Other participants can have different access.
+
+| Participant | Federated results | Source comparison |
+| --- | ---: | --- |
+| Provider A | 2 | Both source offers had the same title and description but different asset IDs. |
+| Provider B | 6 | All six titles and descriptions matched. |
+| Provider C | 2 | Both titles matched. |
+| Consumer A | 1 | The title of the metadata-only test asset matched. |
+
+Searching for **Flanders catalogue integration test** returned both
+Provider A cards. Selecting Provider A in the owner filter also returned
+both cards. Adding **EMDS** and **Data Product** kept them in the results. Selecting
+**Mobility indicator** hid both cards. Clearing that filter restored them.
+A search for an unmatched term showed `No results found`.
+
+#### API results
+
+Sign in to the federated catalogue and use **Try it out** in the
+OpenAPI page (`/catalogue/openapi`). No manual cookie entry was needed.
+Direct requests outside **Try it out** returned `401`, even from the
+signed-in page.
+
+| Request | Result |
+| --- | --- |
+| `GET /api/exploration_api/list_assets/execute` | `200 OK`. The JSON-LD listing contained two Provider A records. Their IDs ended in `fla01-cat-test-asset-01` and `fla01-quality-test-asset-01`, which matched the two live source IDs. Both had the same detail URL. |
+| `GET /api/remote_assets/{provider_name}/{asset_type}/{asset_name}` | `200 OK` for `EMDS`, `Data product` and `Flanders catalogue integration test`. The response identified `fla01-cat-test-asset-01`. The request does not accept a source asset ID. |
+| `GET /api/assets/{asset_type}/{asset_id}` | `500 Internal Server Error` with `Data product` and either of the two source IDs. |
+| `GET /api/search/{query}/` | `200 OK` with no results for the shared title or the quality test asset ID. The title search in the catalogue UI found both records. |
+| `GET /api/catalogue/search/?format=json` | `200 OK`. The response contained a result count and pagination fields. The documented request has no search term. |
+
+For an open-source search tool such as CKAN, we mapped the two listing
+records to draft entries in memory. The source IDs gave the entries
+different names, and a title match found both. No CKAN instance was used.
+A working integration would still need an authentication method for
+scheduled requests and a way to open the two records separately.
+
+**Functional Suitability Quality Metric (federated catalogue):** 2
+(Partial Coverage, provisional). The UI supports search and filters. The
+API lists both records, but the tested search endpoint did not find them.
+Both records link to the same detail page. External integration was not
+verified. The connector-only score is unchanged.

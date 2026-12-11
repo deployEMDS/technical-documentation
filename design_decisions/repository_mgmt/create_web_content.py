@@ -99,6 +99,11 @@ def generate_test_results_table(input_dir, output_dir, github_base_url, timestam
                         for static_file in static_dir.iterdir():
                             shutil.copy2(static_file, target_dir / static_file.name)
 
+                    image_extensions = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
+                    for image_file in test_id.iterdir():
+                        if image_file.is_file() and image_file.suffix.lower() in image_extensions:
+                            shutil.copy2(image_file, docs_path / image_file.name)
+
 
 if __name__ == '__main__':
     generate_test_results_table()

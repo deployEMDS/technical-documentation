@@ -180,3 +180,27 @@ This result should not be interpreted as part of the original Phase 1 / Phase 2 
 
 The score applies to the assessed CaaS deployment. The on-premise result
 remains TBD for a separate assessment.
+
+### Results: protoEMDS Federated Catalogue
+
+#### Assessment
+
+On 2026-12-02, we used a disposable asset on the Provider A connector to
+verify that an existing asset becomes visible in the federated catalogue
+after publication.
+
+1. Create a dummy asset. Use the same unique value for its ID and title.
+   Check that neither the source connector's **Catalog Browser** nor the
+   federated catalogue lists it.
+2. Publish it using a dedicated policy and a contract definition that
+   selects only the test asset. The offer appeared in the next connector
+   catalogue request without recreating the asset.
+3. Reload the federated catalogue and search by title. The offer was absent at the
+   five-minute check and visible at ten minutes. Its title, description
+   and connector details matched the source.
+
+**Functional Suitability Quality Metric (federated catalogue):** 4
+(Full Coverage). Adding the contract to the existing asset made it an
+offer in both catalogues without recreating the asset or making a separate
+change in the federated catalogue.
+The connector-only score above is unchanged.
