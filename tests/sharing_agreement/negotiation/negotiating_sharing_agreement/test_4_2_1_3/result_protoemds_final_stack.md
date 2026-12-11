@@ -23,7 +23,7 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | Target environment | IONOS-managed Kubernetes pilot for the Sofia exchange |
 | EDC version / release | Eclipse EDC 0.10.0; connector build `9916cc5` |
 | Connector deployment reference | `deployEMDS-k8s-deployment`, branch `prepare-prod`, commit `846e5f1d7a388e664fe9e4942e553021752d63c6` |
-| Assessment evidence | [`resources-protoemds_final_stack/evidence-manifest.md`](./resources-protoemds_final_stack/evidence-manifest.md) |
+| Assessment evidence | [`images/evidence-manifest.md`](./images/evidence-manifest.md) |
 
 The assessment uses evidence from Chapter 3 and the membership-filtering experiment in Chapter 2 of `D2.6_v0.19_DRAFT.docx`. The historical stack-specific result files remain separate from this integration assessment.
 
@@ -56,9 +56,9 @@ The provider can assign an access policy to a connector-side contract definition
 
 In a separate Sofia policy exercise, the provider configured a nonmatching data-space identifier. The pilot text records that the connector evaluates the configured constraint and presented claims for the relevant catalog, negotiation, or transfer request. A separate two-connector membership-filtering experiment returned the offer for the requester whose membership claim satisfied the opposing condition.
 
-![Provider assigns a named access policy to a connector-side contract definition](./resources-protoemds_final_stack/figure-12-provider-access-policy.jpg)
+![Provider assigns a named access policy to a connector-side contract definition](./images/figure-12-provider-access-policy.jpg)
 
-![ODRL data-space identifier constraint in the connector offer](./resources-protoemds_final_stack/figure-13-odrl-data-space-constraint.jpg)
+![ODRL data-space identifier constraint in the connector offer](./images/figure-13-odrl-data-space-constraint.jpg)
 
 This demonstrates both claim verification and usage policy rules. It does not demonstrate a TM Forum-style or otherwise complete Service Agreement object in the negotiated exchange, and the D2.6 text explicitly notes that a matched catalog record and attributable permit or deny result are still needed for full runtime confirmation.
 
@@ -68,18 +68,18 @@ The proposed assessment is Moderate Proof with a measured score of `2`: one cate
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | Assessed | [`D2.6 Chapter 2/3 evidence`](./resources-protoemds_final_stack/evidence-manifest.md) | The managed pilot contains connector-side policy configuration and a separate membership-filtering experiment. |
+| CaaS / IONOS-managed deployment | Assessed | [`D2.6 Chapter 2/3 evidence`](./images/evidence-manifest.md) | The managed pilot contains connector-side policy configuration and a separate membership-filtering experiment. |
 | On-premise deployment | Not assessed | N/A | No participant-operated or locally managed evidence is used for this score. |
 
 #### Measured results
 
 | **Criteria** | Measured KPI | Evidence | Notes |
 | --- | ---: | --- | --- |
-| **No Proof:** The solution does not demonstrate any of the specified assets or parameters. | Not selected | [`D2.6 policy evidence`](./resources-protoemds_final_stack/evidence-manifest.md) | Claim and policy evidence is present. |
-| **Limited Proof:** The solution demonstrates only one specified asset or parameter. | Not selected | [`Figure 13`](./resources-protoemds_final_stack/figure-13-odrl-data-space-constraint.jpg) | Both claim verification and ODRL policy evidence are available. |
-| **Moderate Proof:** The solution demonstrates two specified assets or parameters. | 2 | [`Figures 12-13`](./resources-protoemds_final_stack/evidence-manifest.md) | Claim-based membership filtering and ODRL usage/access policy rules are demonstrated. |
-| **Extensive Proof:** The solution demonstrates all three parameters with limitations. | Not selected | [`D2.6 Chapter 3`](./resources-protoemds_final_stack/evidence-manifest.md) | Service Agreement coverage is not evidenced. |
-| **Comprehensive Proof:** The solution fully demonstrates all three parameters in a flexible negotiation process. | Not selected | [`D2.6 Chapter 3`](./resources-protoemds_final_stack/evidence-manifest.md) | No complete Service Agreement negotiation is shown. |
+| **No Proof:** The solution does not demonstrate any of the specified assets or parameters. | Not selected | [`D2.6 policy evidence`](./images/evidence-manifest.md) | Claim and policy evidence is present. |
+| **Limited Proof:** The solution demonstrates only one specified asset or parameter. | Not selected | [`Figure 13`](./images/figure-13-odrl-data-space-constraint.jpg) | Both claim verification and ODRL policy evidence are available. |
+| **Moderate Proof:** The solution demonstrates two specified assets or parameters. | 2 | [`Figures 12-13`](./images/evidence-manifest.md) | Claim-based membership filtering and ODRL usage/access policy rules are demonstrated. |
+| **Extensive Proof:** The solution demonstrates all three parameters with limitations. | Not selected | [`D2.6 Chapter 3`](./images/evidence-manifest.md) | Service Agreement coverage is not evidenced. |
+| **Comprehensive Proof:** The solution fully demonstrates all three parameters in a flexible negotiation process. | Not selected | [`D2.6 Chapter 3`](./images/evidence-manifest.md) | No complete Service Agreement negotiation is shown. |
 
 **Functional suitability quality metric: 2**
 

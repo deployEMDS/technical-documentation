@@ -92,12 +92,7 @@ def generate_test_results_table(input_dir, output_dir, github_base_url, timestam
                                 generation_timestamp=datetime.now(timezone.utc)
                             ))
 
-                    static_dirs = (
-                        list(test_id.glob('static'))
-                        + list(test_id.glob('images/'))
-                        + list(test_id.glob('image/'))
-                        + list(test_id.glob('resources-*'))
-                    )
+                    static_dirs = list(test_id.glob('static')) + list(test_id.glob('images/')) + list(test_id.glob('image/'))
                     for static_dir in static_dirs:
                         target_dir = docs_path / static_dir.name
                         target_dir.mkdir(exist_ok=True)
