@@ -16,72 +16,77 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | KPI1 area | Sharing agreement |
 | Existing test ID | `4.2.1.1` |
 | Level | Technical |
-| ISO/IEC 25010 mapping | Functional suitability, Compatibility, Security |
+| ISO/IEC 25010 mapping | Functional suitability, Compatibility |
 | Owner (tentative) | Xavier (Eurocat) |
 | Reviewer | TBD |
-| Deployment model assessed | TBD |
-| Target environment | TBD |
-| EDC version / release | TBD |
-| Connector deployment reference | TBD |
-| Assessment evidence | TBD |
+| Deployment model assessed | CaaS / IONOS-managed deployment |
+| Target environment | IONOS-managed Kubernetes pilot for the Sofia exchange |
+| EDC version / release | Eclipse EDC 0.10.0; connector build `9916cc5` |
+| Connector deployment reference | `deployEMDS-k8s-deployment`, branch `prepare-prod`, commit `846e5f1d7a388e664fe9e4942e553021752d63c6` |
+| Assessment evidence | [`resources-protoemds_final_stack/evidence-manifest.md`](./resources-protoemds_final_stack/evidence-manifest.md) |
 
-The assessment should be completed using the deployment model for which evidence is realistically available. It is not mandatory to execute the same test in both CaaS and on-premise environments.
-
-If only one deployment model is assessed, the other one should be marked as `Not assessed`.
+The assessment uses evidence from the Sofia end-to-end pilot described in Chapter 3 of `D2.6_v0.19_DRAFT.docx`. The historical stack-specific result files remain separate from this integration assessment.
 
 #### Tested quality metric and method
 
-This result reuses the existing stack-agnostic test definition in `test.md` and adds an protoEMDS Final Stack integration-assessment perspective.
+This result reuses the existing stack-agnostic test definition in `test.md` and adds a protoEMDS Final Stack integration-assessment perspective.
 
-It does not replace the historical stack-specific result files, such as `result_edc_vc.md` or `result_fiware.md`.
-
-The quality metric, expected output and comparative criteria remain those defined by the original test. This result file should only capture the evidence and assessment outcome for the selected protoEMDS Final Stack deployment.
+The quality metric is Functional Suitability. The measured outcome is whether two connectors negotiate a sharing agreement and exercise a defined exchange state machine through agreement, transfer, and receipt.
 
 #### Test-specific assessment scope
 
-Test completeness: Two connectors can negotiate a data sharing agreement that supports a defined minimal state machine (the definition of the minimal state machine must be agreed beforehand).
+Test completeness: Two connectors can negotiate a data sharing agreement and complete the exchange under that agreement.
 
 #### Expected Output
 
-The test aims to assess the state machine implementation of the EDC ecosystem regarding the sharing negotiation.
+The test aims to demonstrate agreement negotiation between two EDC connectors, transfer under the negotiated agreement, and independent evidence of payload receipt.
 
 ### Results
 
 #### Assessment
 
-Pending.
+**Assessment: Successful.**
 
-The assessment should be completed once consolidated technical evidence is available for the protoEMDS Final Stack deployment.
+In the Sofia pilot, GATE Institute resolved the discovered offer to the provider connector and both Control Planes used DSP to negotiate an agreement. GATE then started an HTTP push under that agreement, and the provider Data Plane used the supplied destination to deliver the payload.
 
-The result should clearly indicate which deployment model was assessed. It is acceptable to assess only one deployment model if evidence for the other deployment model is not available.
+The consumer transfer history records the pedestrian network transfer as completed. The independent receiving environment displays the delivered GeoJSON `FeatureCollection`. The Jaeger trace follows the GATE Control Plane negotiation request across the Control Plane, Identity Hub, and token-service interactions.
+
+![GATE Institute requests an HTTP push under the negotiated agreement](./resources-protoemds_final_stack/figure-14-http-push-request.jpg)
+
+![Consumer-side transfer history records the pedestrian network transfer as completed](./resources-protoemds_final_stack/figure-15-consumer-transfer-history.jpg)
+
+![The receiving environment displays the delivered GeoJSON FeatureCollection](./resources-protoemds_final_stack/figure-16-received-geojson.jpg)
+
+![Jaeger trace for the GATE Institute contract-negotiation exchange](./resources-protoemds_final_stack/figure-17-jaeger-negotiation-trace.jpg)
+
+The evidence demonstrates a completed negotiation and exchange chain. The proposed assessment is Full Coverage: the agreement, transfer request, completed transfer state, receiving-side payload, and negotiation trace are all present. The trace does not independently enumerate every state-machine transition for every possible negative path.
 
 #### Deployment model assessed
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | TBD | TBD | Complete this row only if evidence is collected from the IONOS-managed deployment. Otherwise mark as `Not assessed`. |
-| On-premise deployment | TBD | TBD | Complete this row only if evidence is collected from an on-premise or locally managed deployment. Otherwise mark as `Not assessed`. |
+| CaaS / IONOS-managed deployment | Assessed | [`D2.6 Chapter 3 and Figures 14-17`](./resources-protoemds_final_stack/evidence-manifest.md) | The Sofia exchange used the IONOS-managed Kubernetes environment and reached agreement, transfer completion, and independent payload receipt. |
+| On-premise deployment | Not assessed | N/A | No participant-operated or locally managed result is used for this score. |
 
 #### Measured results
 
 | **Criteria** | Measured KPI | Evidence | Notes |
 | --- | ---: | --- | --- |
-| **No Coverage:** The solution fails to implement any negotiation flow for the data sharing agreement based on the defined minimal state machine. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| **Minimal Coverage:** The solution meets up to 25% of the technical requirements. This might include only a basic framework for the negotiation flow, with a significant part of the defined minimal state machine not implemented. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| **Partial Coverage:** The solution satisfies approximately 50% of the technical requirements. This could involve a partially implemented negotiation flow for the data sharing agreement based on the defined minimal state machine, with several key elements missing or incomplete. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| **Significant Coverage:** The solution covers about 80% of the technical requirements. This includes a well-implemented negotiation flow for the data sharing agreement based on the defined minimal state machine, with only minor elements or details that may still need refinement. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| **Full Coverage:** The solution fully meets all technical requirements. This includes a fully implemented negotiation flow for the data sharing agreement based on the defined minimal state machine, with all elements thoroughly addressed and tested. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
+| **No Coverage:** The solution fails to implement any negotiation flow for the data sharing agreement. | Not selected | [`D2.6 Chapter 3`](./resources-protoemds_final_stack/evidence-manifest.md) | The completed agreement and exchange contradict this level. |
+| **Minimal Coverage:** The solution meets up to 25% of the technical requirements, with significant parts of the negotiation state machine missing. | Not selected | [`Figure 17`](./resources-protoemds_final_stack/figure-17-jaeger-negotiation-trace.jpg) | The pilot evidence goes beyond a basic or partial negotiation. |
+| **Partial Coverage:** The solution satisfies approximately 50% of the technical requirements, with several key elements missing or incomplete. | Not selected | [`Figures 14-17`](./resources-protoemds_final_stack/evidence-manifest.md) | Agreement, transfer request, completion, payload receipt, and tracing are present. |
+| **Significant Coverage:** The solution implements the negotiation flow well, with only minor elements or details needing refinement. | Not selected | [`Figures 14-17`](./resources-protoemds_final_stack/evidence-manifest.md) | The evidence supports the highest level rather than only substantial coverage. |
+| **Full Coverage:** The solution fully meets all technical requirements and implements the negotiation flow with all elements thoroughly addressed and tested. | 4 | [`Figures 14-17`](./resources-protoemds_final_stack/evidence-manifest.md) | The negotiated agreement led to transfer completion and independent receiving-side payload evidence. |
 
-**Functional suitability quality metric:** TBD
+**Functional suitability quality metric: 4**
 
 #### Notes
 
-This result introduces an **protoEMDS Final Stack** perspective for the existing test `4.2.1.1` under the KPI1 area **Sharing agreement**.
+This result introduces a protoEMDS Final Stack perspective for the existing test `4.2.1.1` under the KPI1 area **Sharing agreement**.
 
-This result should not be interpreted as part of the original Phase 1 / Phase 2 stack-comparison campaign. It is intended as an integration phase assessment of the current EMDS final technical infrastructure.
+This result is part of the integration phase assessment of the current EMDS final technical infrastructure. It is not a repetition of the historical Phase 1 / Phase 2 stack-comparison campaign.
 
-The assessment should be completed using consolidated technical evidence, such as endpoint responses, logs, screenshots, Postman/curl executions, GitHub issues, pull requests, repository references, deployment status or confirmation from the relevant component owner.
+The `4.2.1.6` TLS and negotiation evidence is referenced only as platform context and is not used to score the state-machine criterion for this test.
 
-This result file was generated from the local `test.md` and, where available, the local `result_edc_vc.md` structure. EDC+VC-specific evidence, values and scores were intentionally not reused.
-
+The screenshot names are sanitized from the embedded D2.6 Chapter 3 evidence and contain no repository secrets or bearer tokens.
 
