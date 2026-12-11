@@ -1,11 +1,11 @@
 import clsx from 'clsx';
+import type {ComponentProps, ComponentType, JSX} from 'react';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
-import { Icon } from '@iconify/react';
 
 type FeatureItem = {
   title: string;
-  Svg: React.ComponentType<React.ComponentProps<'svg'>>;
+  Svg: ComponentType<ComponentProps<'svg'>>;
   description: JSX.Element;
 };
 

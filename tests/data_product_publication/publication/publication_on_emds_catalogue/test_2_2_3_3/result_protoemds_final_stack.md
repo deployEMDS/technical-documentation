@@ -162,3 +162,24 @@ This result should not be interpreted as part of the original Phase 1 / Phase 2 
 
 The score applies to the assessed CaaS deployment. The on-premise result
 remains TBD for a separate assessment.
+
+### Results: protoEMDS Federated Catalogue
+
+#### Assessment
+
+On 2026-12-02, we signed in to the protoEMDS Federated Catalogue and used
+search and filters to find Flanders offers. We selected Provider A in the
+owner filter and opened a **Flanders catalogue integration test** card.
+The card showed a read-only description. We did not use **Register as
+mobility indicator**.
+
+We published the disposable offer from Provider A's connector dashboard and
+found it in the federated catalogue without a separate publish action.
+See the
+[publication test](../test_2_2_3_1b/result_protoemds_final_stack.md#results-protoemds-federated-catalogue)
+for the steps. No other catalogue roles were assessed.
+
+**Functional Suitability Quality Metric (federated catalogue):** 2
+(Partial Coverage). We published the offer in the connector and found it
+in the federated catalogue. We did not see a control to publish or withdraw
+the offer directly in the federated catalogue for this account.
