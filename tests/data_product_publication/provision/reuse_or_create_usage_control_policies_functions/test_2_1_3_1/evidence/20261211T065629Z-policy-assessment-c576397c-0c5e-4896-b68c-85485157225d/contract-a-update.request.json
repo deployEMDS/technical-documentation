@@ -1,0 +1,17 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+  },
+  "@id": "policy-assessment-c576397c-0c5e-4896-b68c-85485157225d-contract-a",
+  "@type": "ContractDefinition",
+  "accessPolicyId": "policy-assessment-c576397c-0c5e-4896-b68c-85485157225d-access",
+  "contractPolicyId": "policy-assessment-c576397c-0c5e-4896-b68c-85485157225d-usage",
+  "assetsSelector": [
+    {
+      "@type": "Criterion",
+      "operandLeft": "https://w3id.org/edc/v0.0.1/ns/id",
+      "operator": "=",
+      "operandRight": "policy-assessment-c576397c-0c5e-4896-b68c-85485157225d-asset-a-updated"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-﻿## [2.1.3.1] Data product publication: Provision - Reuse or create usage control policies / functions
+## [2.1.3.1] Data product publication: Provision - Reuse or create usage control policies / functions
 
 ### Stack: protoEMDS Final Stack (EDC-based)
 
@@ -14,24 +14,23 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | Result perspective | `protoemds_final_stack` |
 | Stack under assessment | protoEMDS Final Stack (EDC-based) |
 | KPI1 area | Policy management |
-| Existing test ID | `2.1.3.1` |
+| Existing test ID | [2.1.3.1](test.md)  |
 | Level | Technical |
 | ISO/IEC 25010 mapping | Security, Maintainability |
-| Owner (tentative) | Xavier (Eurocat) |
+| Owner (tentative) | Daniel Ortega - Eurecat |
 | Reviewer | TBD |
-| Deployment model assessed | TBD |
-| Target environment | TBD |
-| EDC version / release | TBD |
-| Connector deployment reference | TBD |
-| Assessment evidence | TBD |
+| Deployment model assessed | On-premise and managed with Docker Compose |
+| Target environment | On-premise |
+| EDC version / release | EDC 0.10.0. |
+| Connector deployment reference | Customized bundle based on EDC 0.10.0. Management API v3 and v3.1alpha were exercised. |
+| Assessment evidence | [Passing run log](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/run.log) |
 
-The assessment should be completed using the deployment model for which evidence is realistically available. It is not mandatory to execute the same test in both CaaS and on-premise environments.
+The assessment is completed using the deployment model for which evidence is available. The CaaS deployment model was not assessed.
 
-If only one deployment model is assessed, the other one should be marked as `Not assessed`.
 
 #### Tested quality metric and method
 
-This result reuses the existing stack-agnostic test definition in `test.md` and adds an protoEMDS Final Stack integration-assessment perspective.
+This result reuses the existing stack-agnostic test definition in `test.md` and adds a protoEMDS Final Stack integration-assessment perspective.
 
 It does not replace the historical stack-specific result files, such as `result_edc_vc.md` or `result_fiware.md`.
 
@@ -58,34 +57,49 @@ See `test.md` for the complete expected output and comparative criteria for this
 
 #### Assessment
 
-Pending.
+Six of the eight actions completed through the live Management API. Extending the language with a new constraint and implementing that constraint required runtime code. The API stored a policy containing an unregistered operand, then reported that it had no scope or function binding. The evaluation plan for the known `purpose` rule named the active `PurposeEvaluationFunction`. This demonstrates the distinction between uploading a policy and installing the code needed to evaluate it. [Known-rule plan](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/10-plan-known-rule.response.json) · [Unregistered-rule validation](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/12-validate-unknown-rule.response.json)
 
-The assessment should be completed once consolidated technical evidence is available for the protoEMDS Final Stack deployment.
-
-The result should clearly indicate which deployment model was assessed. It is acceptable to assess only one deployment model if evidence for the other deployment model is not available.
+In this assessment, “sharing agreement” means the editable **contract definition**, following the historical EDC result. It references an access policy, a contract policy and an asset selector. A negotiated **contract agreement** is a separate resource with read and query operations in the Management API. This run covers provider-side policy administration. 
 
 #### Deployment model assessed
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | TBD | TBD | Complete this row only if evidence is collected from the IONOS-managed deployment. Otherwise mark as `Not assessed`. |
-| On-premise deployment | TBD | TBD | Complete this row only if evidence is collected from an on-premise or locally managed deployment. Otherwise mark as `Not assessed`. |
+| CaaS / IONOS-managed deployment | `Not assessed` | `Not assessed` | `Not assessed`. |
+| On-premise deployment | `Assessed` | [Evidence](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d) - See [Test definition](run.sh), logs, JSON output files  | Six of the eight actions completed through the live Management API. |
 
 #### Measured results
 
 | Action | **Functional Completeness** | **Functional Correctness** | **Functional Appropriateness** | Explanation |
 |----------------------------------------------|-----------------------------|----------------------------|--------------------------------|---------------------------------------------------------------|
-| Create a new policy | TBD | TBD | TBD | TBD |
-| Assign a usage policy to a sharing agreement | TBD | TBD | TBD | TBD |
-| Delete a sharing agreement | TBD | TBD | TBD | TBD |
-| Delete a usage policy | TBD | TBD | TBD | TBD |
-| Update existing sharing agreement | TBD | TBD | TBD | TBD |
-| Update existing policy | TBD | TBD | TBD | TBD |
-| Extend the usage policy language | TBD | TBD | TBD | TBD |
-| Create new policy enforcement functions | TBD | TBD | TBD | TBD |
-| **Overall** | TBD | TBD | TBD | TBD |
+| Create a policy | 4 | 4 | 4 | One POST. GET confirmed `purpose = research`. [Evidence](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/03-read-usage.response.json) |
+| Assign a usage policy to a sharing agreement | 4 | 4 | 4 | One POST with existing policy IDs. GET confirmed the saved contract policy reference. A second definition reused the same policy. [Assignment](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/05-read-assignment.response.json) · [Reuse](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/14-read-reuse.response.json) |
+| Delete a sharing agreement | 4 | 4 | 4 | One DELETE returned 204. GET returned 404 for the same ID. [Evidence](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/17-read-deleted-definition.response.json) |
+| Delete a usage policy | 4 | 4 | 3 | The referenced policy returned 409. Two definition deletions plus one policy deletion completed the tested workflow. An unused policy took one DELETE and would score 4 for appropriateness. [Conflict](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/15-delete-in-use.response.json) · [Deletion transcript](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/run.log) |
+| Update an existing sharing agreement | 4 | 4 | 4 | One PUT. GET confirmed that the same definition ID now had the changed asset selector. [Evidence](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/07-read-updated-definition.response.json) |
+| Update an existing usage policy | 4 | 4 | 4 | One PUT. GET confirmed `purpose = innovation` under the same ID and that the old value was gone. [Evidence](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/09-read-updated-usage.response.json) |
+| Extend the usage policy language | 1 | 1 | 1 | The API can store the new operand in a policy. Its meaning still needs a scope binding and a runtime implementation. [Evidence](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/12-validate-unknown-rule.response.json) |
+| Create new policy enforcement functions | 1 | 1 | 1 | The API can reference a deployed function through an operand and inspect its plan. Creating a function requires Java code and deployment. [Plan](evidence/20261211T065629Z-policy-assessment-c576397c-0c5e-4896-b68c-85485157225d/10-plan-known-rule.response.json) · [Function registration](../../components/Connector/extensions/dcp-impl/src/main/java/org/eclipse/edc/demo/dcp/policy/PolicyEvaluationExtension.java) |
+| **Overall** | **3.25** | **3.25** | **3.125** | Equal weight per action |
 
-**Functional Suitability Quality Metric Score:** TBD
+**Functional Suitability Quality Metric Score: 3.2083/4**  
+
+Computed from `(3.25 + 3.25 + 3.125) / 3`.
+
+Following the historical result, a fully supported and verified action receives 4 for completeness and correctness. An action that combines API steps with manual implementation receives 1. Appropriateness uses the [test definition](test.md) call-count rubric. The counts cover calls required to perform each action from the stated prerequisites. Fixture setup, verification GETs and the deliberate 409 probe are evidence overhead. The rubric omits exactly four calls. No scored action in this run required four calls.
+
+### Reproduce the test
+
+From the repository root, with the local provider running, run:
+
+```bash
+bash tests/test_2_1_3_1/run.sh
+```
+
+The script reads provider settings from `bundle/provider/.env` and uses `curl`, `jq` and `uuidgen`. Each run prints the path to its evidence directory. Open `run.log` first for the HTTP methods, paths, statuses and assertion results. The numbered `*.response.json` files contain the response bodies. A 204 response has an empty body. The deliberately expected 409 and 404 responses count as passes. An unexpected status or JSON assertion writes a `FAIL` entry, attempts cleanup and exits nonzero. Requests and evidence contain fixture data. The API key is used in the request header and omitted from the saved evidence.
+
+The harness used unique IDs and selectors for nonexistent fixture assets. No existing offers or policies were altered, and the final GET checks confirmed that every fixture was removed. The historical EDC and FIWARE results remain reference material for different deployments.
+
 
 #### Notes
 

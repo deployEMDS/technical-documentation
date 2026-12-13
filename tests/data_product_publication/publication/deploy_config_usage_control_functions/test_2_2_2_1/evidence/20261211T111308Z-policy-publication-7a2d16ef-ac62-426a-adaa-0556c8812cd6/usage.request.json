@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+    "odrl": "http://www.w3.org/ns/odrl/2/"
+  },
+  "@id": "policy-publication-7a2d16ef-ac62-426a-adaa-0556c8812cd6-usage",
+  "@type": "PolicyDefinition",
+  "policy": {
+    "@type": "odrl:Set",
+    "odrl:permission": [
+      {
+        "odrl:action": {
+          "@id": "odrl:use"
+        },
+        "odrl:constraint": {
+          "odrl:leftOperand": {
+            "@id": "ajBarcelona"
+          },
+          "odrl:operator": {
+            "@id": "odrl:eq"
+          },
+          "odrl:rightOperand": "true"
+        }
+      }
+    ]
+  }
+}
