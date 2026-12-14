@@ -16,80 +16,78 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | KPI1 area | Sharing agreement |
 | Existing test ID | `4.2.1.3` |
 | Level | Technical |
-| ISO/IEC 25010 mapping | Functional suitability, Compatibility, Security |
+| ISO/IEC 25010 mapping | Functional suitability |
 | Owner (tentative) | Xavier (Eurocat) |
 | Reviewer | TBD |
-| Deployment model assessed | TBD |
-| Target environment | TBD |
-| EDC version / release | TBD |
-| Connector deployment reference | TBD |
-| Assessment evidence | TBD |
+| Deployment model assessed | CaaS / IONOS-managed deployment |
+| Target environment | IONOS-managed Kubernetes pilot for the Sofia exchange |
+| EDC version / release | Eclipse EDC 0.10.0; connector build `9916cc5` |
+| Connector deployment reference | `deployEMDS-k8s-deployment`, branch `prepare-prod`, commit `846e5f1d7a388e664fe9e4942e553021752d63c6` |
+| Assessment evidence | [`images/evidence-manifest.md`](./images/evidence-manifest.md) |
 
-The assessment should be completed using the deployment model for which evidence is realistically available. It is not mandatory to execute the same test in both CaaS and on-premise environments.
-
-If only one deployment model is assessed, the other one should be marked as `Not assessed`.
+The assessment uses evidence from Chapter 3 and the membership-filtering experiment in Chapter 2 of `D2.6_v0.19_DRAFT.docx`. The historical stack-specific result files remain separate from this integration assessment.
 
 #### Tested quality metric and method
 
-This result reuses the existing stack-agnostic test definition in `test.md` and adds an protoEMDS Final Stack integration-assessment perspective.
+This result reuses the existing stack-agnostic test definition in `test.md` and adds a protoEMDS Final Stack integration-assessment perspective.
 
-It does not replace the historical stack-specific result files, such as `result_edc_vc.md` or `result_fiware.md`.
-
-The quality metric, expected output and comparative criteria remain those defined by the original test. This result file should only capture the evidence and assessment outcome for the selected protoEMDS Final Stack deployment.
+The quality metric is Functional Suitability. The measured outcome is whether the negotiation and contract-definition flow uses claim verification, usage policy rules, or service agreements.
 
 #### Test-specific assessment scope
 
-Prove that the negotiation can use (one or more of) the following assets and parameters to define a contract:
+Prove that the negotiation can use:
 - Claim verification
 - Usage policy rules
 - Service Agreements
 
-The larger the coverage (i.e. more possibilities), the higher the rank.
+The larger the coverage across these three categories, the higher the rank.
 
 #### Expected Output
 
-The test aims to evaluate the coverage of the following criteria on contract negotiation:
-- Claim verification
-- Usage policy rules
-- Service Agreements
+The assessment evaluates whether the EDC contract and negotiation configuration demonstrates claim verification, usage policy rules, and service agreements.
 
 ### Results
 
 #### Assessment
 
-Pending.
+**Assessment: Successful for Moderate Proof.**
 
-The assessment should be completed once consolidated technical evidence is available for the protoEMDS Final Stack deployment.
+The provider can assign an access policy to a connector-side contract definition. Figure 12 shows this configuration for the Sofia pilot. Figure 13 shows an ODRL constraint based on `DataspaceParticipantCredential.dataspaceId`.
 
-The result should clearly indicate which deployment model was assessed. It is acceptable to assess only one deployment model if evidence for the other deployment model is not available.
+In a separate Sofia policy exercise, the provider configured a nonmatching data-space identifier. The pilot text records that the connector evaluates the configured constraint and presented claims for the relevant catalog, negotiation, or transfer request. A separate two-connector membership-filtering experiment returned the offer for the requester whose membership claim satisfied the opposing condition.
+
+![Provider assigns a named access policy to a connector-side contract definition](./images/figure-12-provider-access-policy.jpg)
+
+![ODRL data-space identifier constraint in the connector offer](./images/figure-13-odrl-data-space-constraint.jpg)
+
+This demonstrates both claim verification and usage policy rules. It does not demonstrate a TM Forum-style or otherwise complete Service Agreement object in the negotiated exchange, and the D2.6 text explicitly notes that a matched catalog record and attributable permit or deny result are still needed for full runtime confirmation.
+
+The proposed assessment is Moderate Proof with a measured score of `2`: one category is demonstrated through presented claims and the second through ODRL policy rules. Service Agreement coverage remains open.
 
 #### Deployment model assessed
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | TBD | TBD | Complete this row only if evidence is collected from the IONOS-managed deployment. Otherwise mark as `Not assessed`. |
-| On-premise deployment | TBD | TBD | Complete this row only if evidence is collected from an on-premise or locally managed deployment. Otherwise mark as `Not assessed`. |
+| CaaS / IONOS-managed deployment | Assessed | [`D2.6 Chapter 2/3 evidence`](./images/evidence-manifest.md) | The managed pilot contains connector-side policy configuration and a separate membership-filtering experiment. |
+| On-premise deployment | Not assessed | N/A | No participant-operated or locally managed evidence is used for this score. |
 
 #### Measured results
 
 | **Criteria** | Measured KPI | Evidence | Notes |
 | --- | ---: | --- | --- |
-| **No Proof:** The solution does not demonstrate the ability to use any of the specified assets or parameters (Claim Verification, Usage Policy Rules, Service Agreements) in the negotiation process to define a contract. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| **Limited Proof:** The solution demonstrates the ability to use only one of the specified assets or parameters in the negotiation process to define a contract. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| **Moderate Proof:** The solution demonstrates the ability to use two of the specified assets or parameters in the negotiation process to define a contract. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| **Extensive Proof:** The solution demonstrates the ability to use all three specified assets or parameters in the negotiation process to define a contract, though with some limitations in coverage or flexibility. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| **Comprehensive Proof:** The solution fully demonstrates the ability to use all three specified assets or parameters (Claim Verification, Usage Policy Rules, Service Agreements) in a flexible and comprehensive negotiation process, effectively covering a wide range of possibilities to define and manage contracts. | TBD | TBD | Pending protoEMDS Final Stack assessment. |
+| **No Proof:** The solution does not demonstrate any of the specified assets or parameters. | Not selected | [`D2.6 policy evidence`](./images/evidence-manifest.md) | Claim and policy evidence is present. |
+| **Limited Proof:** The solution demonstrates only one specified asset or parameter. | Not selected | [`Figure 13`](./images/figure-13-odrl-data-space-constraint.jpg) | Both claim verification and ODRL policy evidence are available. |
+| **Moderate Proof:** The solution demonstrates two specified assets or parameters. | 2 | [`Figures 12-13`](./images/evidence-manifest.md) | Claim-based membership filtering and ODRL usage/access policy rules are demonstrated. |
+| **Extensive Proof:** The solution demonstrates all three parameters with limitations. | Not selected | [`D2.6 Chapter 3`](./images/evidence-manifest.md) | Service Agreement coverage is not evidenced. |
+| **Comprehensive Proof:** The solution fully demonstrates all three parameters in a flexible negotiation process. | Not selected | [`D2.6 Chapter 3`](./images/evidence-manifest.md) | No complete Service Agreement negotiation is shown. |
 
-**Functional suitability quality metric:** TBD
+**Functional suitability quality metric: 2**
 
 #### Notes
 
-This result introduces an **protoEMDS Final Stack** perspective for the existing test `4.2.1.3` under the KPI1 area **Sharing agreement**.
+This result introduces a protoEMDS Final Stack perspective for the existing test `4.2.1.3` under the KPI1 area **Sharing agreement**.
 
-This result should not be interpreted as part of the original Phase 1 / Phase 2 stack-comparison campaign. It is intended as an integration phase assessment of the current EMDS final technical infrastructure.
+This result is part of the integration phase assessment of the current EMDS final technical infrastructure. It is not a repetition of the historical Phase 1 / Phase 2 stack-comparison campaign.
 
-The assessment should be completed using consolidated technical evidence, such as endpoint responses, logs, screenshots, Postman/curl executions, GitHub issues, pull requests, repository references, deployment status or confirmation from the relevant component owner.
-
-This result file was generated from the local `test.md` and, where available, the local `result_edc_vc.md` structure. EDC+VC-specific evidence, values and scores were intentionally not reused.
-
+The result distinguishes demonstrated policy and claim behavior from the remaining Service Agreement requirement. A later evidence submission can raise the score if it proves a complete, flexible Service Agreement negotiation.
 
