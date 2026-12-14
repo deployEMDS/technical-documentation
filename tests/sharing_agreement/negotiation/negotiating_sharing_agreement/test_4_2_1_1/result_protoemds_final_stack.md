@@ -17,8 +17,8 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | Existing test ID | `4.2.1.1` |
 | Level | Technical |
 | ISO/IEC 25010 mapping | Functional suitability, Compatibility |
-| Owner (tentative) | Xavier (Eurocat) |
-| Reviewer | TBD |
+| Owner | Rosen (Sofia's Pilot) |
+| Reviewer | Wilhelm (Fraunhofer) |
 | Deployment model assessed | CaaS / IONOS-managed deployment |
 | Target environment | IONOS-managed Kubernetes pilot for the Sofia exchange |
 | EDC version / release | Eclipse EDC 0.10.0; connector build `9916cc5` |
