@@ -1,0 +1,1 @@
+[{"message":"PolicyDefinition policy-assessment-c576397c-0c5e-4896-b68c-85485157225d-usage cannot be deleted as it is referenced by at least one contract definition","type":"ObjectConflict","path":null,"invalidValue":null}]
