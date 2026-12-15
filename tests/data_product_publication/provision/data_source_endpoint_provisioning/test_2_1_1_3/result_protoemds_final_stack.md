@@ -21,7 +21,7 @@
 | Target environment | Provider connector deployment in namespace `edc` |
 | EDC version / release | `emds-edc-connector` build `9916cc5`, based on Eclipse EDC 0.10.0 |
 | Connector deployment reference | `deployEMDS-k8s-deployment` baseline documented in D2.6 Annex A.1; live provider components observed on 2026-12-15 |
-| Assessment evidence | [`live-data-plane-inventory.md`](./resources-protoemds_final_stack/live-data-plane-inventory.md); [`evidence-manifest.md`](./resources-protoemds_final_stack/evidence-manifest.md) |
+| Assessment evidence | [`live-data-plane-inventory.md`](./images/live-data-plane-inventory.md); [`evidence-manifest.md`](./images/evidence-manifest.md) |
 
 Only the CaaS deployment is assessed. The on-premise deployment remains `Not assessed`.
 
@@ -57,7 +57,7 @@ The CaaS environment exposes a ready provider Control Plane, Data Plane, and HTT
 
 D2.6 Chapter 3 records `2.1.1.3` as successfully performed in the protoEMDS deployment. Its Sofia exchange selects `HttpData-PUSH`, demonstrating that the HTTP Data-Plane mode is available through Ui2Connector.
 
-![Ui2Connector selects HttpData-PUSH for the Sofia transfer](./resources-protoemds_final_stack/figure-14-http-data-plane-use.jpg)
+![Ui2Connector selects HttpData-PUSH for the Sofia transfer](./images/figure-14-http-data-plane-use.jpg)
 
 The successful completed transfer is evidence owned by test `5.1.1.2`; it is used here only as a handoff proving that the selected HTTP mode is usable. For the assessed final-stack integration, the configurable HTTP Data Plane covers the required endpoint types and completes the demonstrated exchange, resulting in Full Coverage.
 
@@ -65,7 +65,7 @@ The successful completed transfer is evidence owned by test `5.1.1.2`; it is use
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | Assessed and successful | [`live data-plane inventory`](./resources-protoemds_final_stack/live-data-plane-inventory.md); [`evidence manifest`](./resources-protoemds_final_stack/evidence-manifest.md) | One registered HTTP Data Plane was available and selected in the pilot. |
+| CaaS / IONOS-managed deployment | Assessed and successful | [`live data-plane inventory`](./images/live-data-plane-inventory.md); [`evidence manifest`](./images/evidence-manifest.md) | One registered HTTP Data Plane was available and selected in the pilot. |
 | On-premise deployment | Not assessed | N/A | No on-premise Data-Plane evidence was collected. |
 
 #### Measured results

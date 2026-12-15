@@ -21,7 +21,7 @@
 | Target environment | Sofia pilot exchange in the protoEMDS production-style CaaS environment |
 | EDC version / release | `emds-edc-connector` build `9916cc5`, based on Eclipse EDC 0.10.0; `emds-edc-connector-ui` build `c6e21b8` |
 | Connector deployment reference | `deployEMDS-k8s-deployment` baseline documented in D2.6 Annex A.1; live provider components were observed in namespace `edc` |
-| Assessment evidence | D2.6 Chapter 3, Figures 14-17; [`EMDS_Evidence_test_5.1.1.2.mp4`](../../../../EMDS_Evidence_test_5.1.1.2.mp4); [`evidence-manifest.md`](./resources-protoemds_final_stack/evidence-manifest.md) |
+| Assessment evidence | D2.6 Chapter 3, Figures 14-17; [`EMDS_Evidence_test_5.1.1.2.mp4`](../../../../EMDS_Evidence_test_5.1.1.2.mp4); [`evidence-manifest.md`](./images/evidence-manifest.md) |
 
 The assessment uses the deployment model and transfer path for which consolidated evidence is available. The on-premise deployment is not assessed.
 
@@ -56,15 +56,15 @@ In the Sofia pilot, the consumer resolved the provider offer and selected an exi
 
 The consumer transfer history records the pedestrian-network transfer as completed. The independent receiving environment displays the delivered GeoJSON `FeatureCollection`. The accompanying MP4 also shows the connector agreement, transfer request, and transfer-history workflow.
 
-![Consumer requests an HTTP push under the negotiated agreement](./resources-protoemds_final_stack/figure-14-http-push-request.jpg)
+![Consumer requests an HTTP push under the negotiated agreement](./images/figure-14-http-push-request.jpg)
 
-![Consumer transfer history shows the pedestrian-network transfer as completed](./resources-protoemds_final_stack/figure-15-completed-transfer.jpg)
+![Consumer transfer history shows the pedestrian-network transfer as completed](./images/figure-15-completed-transfer.jpg)
 
-![Receiving environment displays the delivered GeoJSON FeatureCollection](./resources-protoemds_final_stack/figure-16-received-geojson.jpg)
+![Receiving environment displays the delivered GeoJSON FeatureCollection](./images/figure-16-received-geojson.jpg)
 
 The Jaeger trace supplements the delivery evidence by showing the related Control Plane negotiation spans, including Identity Hub and token-service interactions.
 
-![Jaeger trace of the GATE contract negotiation](./resources-protoemds_final_stack/figure-17-negotiation-trace.jpg)
+![Jaeger trace of the GATE contract negotiation](./images/figure-17-negotiation-trace.jpg)
 
 The evidence therefore supports Full Coverage for the configured HTTP data-plane transfer capability used by the final-stack integration. Format-specific endpoint datasets are represented by the same generic HTTP transfer path; the completed pilot provides the live execution proof.
 
@@ -72,7 +72,7 @@ The evidence therefore supports Full Coverage for the configured HTTP data-plane
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | Assessed and successful | [`D2.6 Figures 14-17`](./resources-protoemds_final_stack/evidence-manifest.md); [`transfer video`](../../../../EMDS_Evidence_test_5.1.1.2.mp4) | A negotiated `HttpData-PUSH` transfer completed and the receiving environment displayed the GeoJSON payload. |
+| CaaS / IONOS-managed deployment | Assessed and successful | [`D2.6 Figures 14-17`](./images/evidence-manifest.md); [`transfer video`](../../../../EMDS_Evidence_test_5.1.1.2.mp4) | A negotiated `HttpData-PUSH` transfer completed and the receiving environment displayed the GeoJSON payload. |
 | On-premise deployment | Not assessed | N/A | No on-premise evidence is used for this result. |
 
 #### Measured results
