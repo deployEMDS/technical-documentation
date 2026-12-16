@@ -15,8 +15,8 @@
 | Existing test ID | `2.2.5.2` |
 | Level | UC + Technical |
 | ISO/IEC 25010 mapping | Functional suitability, Compatibility |
-| Owner (tentative) | Casper |
-| Reviewer | Alessio |
+| Owner (tentative) | Casper (Sofia's Pilot) |
+| Reviewer | Wilhelm (Fraunhofer) |
 | Deployment model assessed | CaaS / IONOS-managed deployment |
 | Target environment | Sofia pilot and protoEMDS Federated Catalogue |
 | EDC version / release | `emds-edc-connector` build `9916cc5`, based on Eclipse EDC 0.10.0 |
