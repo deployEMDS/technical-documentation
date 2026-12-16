@@ -6,8 +6,6 @@
 
 #### Environment
 
-This section identifies the technical context in which the protoEMDS Final Stack assessment is performed.
-
 | Field | Value |
 | --- | --- |
 | Assessment context | Integration phase assessment of the EMDS final technical infrastructure |
@@ -19,77 +17,93 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | ISO/IEC 25010 mapping | Security, Maintainability |
 | Owner (tentative) | Xavier (Eurocat) |
 | Reviewer | Xavier |
-| Deployment model assessed | TBD |
-| Target environment | TBD |
-| EDC version / release | TBD |
-| Connector deployment reference | TBD |
-| Assessment evidence | TBD |
+| Deployment model assessed | CaaS and on-premise managed EDC configurations |
+| Target environment | CaaS policy exercise plus managed provider connector policy evaluation |
+| EDC version / release | `emds-edc-connector` based on Eclipse EDC 0.10.0 |
+| Connector deployment reference | Policy engine, ODRL policy definitions, registered evaluation functions, and Ui2Connector policy assignment |
+| Assessment evidence | [`images/evidence-manifest.md`](./images/evidence-manifest.md) |
 
-The assessment should be completed using the deployment model for which evidence is realistically available. It is not mandatory to execute the same test in both CaaS and on-premise environments.
-
-If only one deployment model is assessed, the other one should be marked as `Not assessed`.
+The assessment combines CaaS policy-exercise evidence with the managed connector's policy-evaluation and extension evidence.
 
 #### Tested quality metric and method
 
-This result reuses the existing stack-agnostic test definition in `test.md` and adds an protoEMDS Final Stack integration-assessment perspective.
+This result applies the `test.md` coverage rubric. Out-of-the-box or configured policy coverage is combined with the documented ability to extend policies and basic policy templates. The score is capped at 4.
 
-It does not replace the historical stack-specific result files, such as `result_edc_vc.md` or `result_fiware.md`.
+The assessment distinguishes three capabilities:
 
-The quality metric, expected output and comparative criteria remain those defined by the original test. This result file should only capture the evidence and assessment outcome for the selected protoEMDS Final Stack deployment.
+1. Defining and assigning an ODRL policy.
+2. Selecting a registered evaluation function for the policy operand.
+3. Extending unsupported operands through a connector extension and redeployment.
 
 #### Test-specific assessment scope
 
-Test the policies that are supported out of the box.  
-For the policies that are not supported, describe the effort of how to build them, and rank the system consequently (e.g.: create a plugin in a documented environment ranks better than integrating an external function that introduces dependencies and interface maintenance).
+Test the policy classes supported by the final stack and the effort required to implement unsupported policy behavior. The core assessed classes are allow usage, participant or role attributes, location, purpose, time, and organization-specific credential conditions.
 
 #### Expected Output
 
-Usage control is defined based on the IDSA Position Paper “[Data Usage Control in IDS](https://internationaldataspaces.org/data-sovereignty-updated-position-paper-on-data-usage-control-in-the-ids/)”. Usage control involves specifying and enforcing restrictions on what must (or must not) happen to data after access has been granted.
+A successful result requires the connector to represent and enforce the assessed policy conditions during a relevant policy decision, and to provide a documented path for additional policy behavior.
 
-The test aims to evaluate which usage policies are supported out of the box. For those policies not natively supported, it should describe the effort needed to implement them and rank the system accordingly. For instance, creating a plugin within a documented environment is rated more favorably than integrating an external function that introduces dependencies and requires interface maintenance. The essential policies that need to be implemented are:
+The assessed ODRL capability includes:
 
-- **Allow-usage:** Always true or false.
-- **Role-restricted:** Based on the role of the participant.
-- **Location-restricted:** Based on the location of the consumer, typically "EU" or "Non-EU".
+- unrestricted `odrl:use` permission;
+- participant claim and data-space membership restrictions;
+- organization- or role-like credential restrictions;
+- spatial restrictions such as `EU` versus non-`EU`;
+- purpose restrictions;
+- date/time restrictions;
+- connector extensions for registered custom operands and evaluation functions.
 
 ### Results
 
 #### Assessment
 
-Pending.
+**Assessment: Successful - Full Coverage.**
 
-The assessment should be completed once consolidated technical evidence is available for the protoEMDS Final Stack deployment.
+The connector supports ODRL permission, prohibition, duty, action, and constraint structures. A free-use policy can grant `odrl:use` without additional conditions. Spatial and time-bound policy templates demonstrate location and interval restrictions using standard ODRL operators. The policy exercise additionally evaluates participant credential claims against a configured data-space identifier.
 
-The result should clearly indicate which deployment model was assessed. It is acceptable to assess only one deployment model if evidence for the other deployment model is not available.
+Ui2Connector exposes policy assignment in the contract-definition workflow. The access and contract policy IDs are supplied through standard fields and the policy evaluation is applied at the configured scope.
+
+![Policy assignment in a connector contract definition](./images/5.2.1.1-policy-assignment.jpg)
+
+The offer view exposes the resulting ODRL constraint. The example checks `DataspaceParticipantCredential.dataspaceId` with `odrl:eq`, showing that a participant claim can be bound to an enforceable policy decision.
+
+![ODRL data-space identifier constraint](./images/5.2.1.1-odrl-constraint.jpg)
+
+The live policy-evaluation plans provide two runtime-backed examples. A `purpose` constraint selects `PurposeEvaluationFunction`, while an organization-specific `ajBarcelona` operand selects `AjBarcelonaCredentialEvaluationFunction`. These plans prove that the policy operand is connected to a deployed evaluator rather than being stored only as inactive metadata.
+
+For unsupported operands, the extension effort is a local EDC policy extension: bind the action or operand, register the evaluation function, package the extension with the connector, and redeploy the runtime. Basic allow, spatial, and date-time ODRL templates reduce the integration effort and provide reusable starting points.
+
+The assessment therefore covers the required allow, participant/role-like, and location policy classes, extends coverage to purpose, interval, and organization-specific credential constraints, and provides both a documented custom-function path and basic templates.
 
 #### Deployment model assessed
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | TBD | TBD | Complete this row only if evidence is collected from the IONOS-managed deployment. Otherwise mark as `Not assessed`. |
-| On-premise deployment | TBD | TBD | Complete this row only if evidence is collected from an on-premise or locally managed deployment. Otherwise mark as `Not assessed`. |
+| CaaS / IONOS-managed deployment | Assessed and successful | [`UI-01`, `UI-02`, `POL-01`](./images/evidence-manifest.md) | Connector-side assignment and runtime policy evaluation were demonstrated for credential/data-space restrictions. |
+| Managed on-premise provider | Assessed and successful | [`ENF-01`, `ENF-02`, `EXT-01`](./images/evidence-manifest.md) | Existing and custom evaluator bindings were selected in evaluation plans; extension effort is localized to an EDC runtime plugin. |
 
 #### Measured results
 
 | Criteria | Measured KPI | Evidence | Notes |
 | --- | ---: | --- | --- |
-| No out of the box policies | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| No out of the box policies but policies are available from a library | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| Partial out-of-the-box-policies | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| Full set of out-of-the-box policies | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| Documented way to create/expand policies | TBD | TBD | Pending protoEMDS Final Stack assessment. |
-| Documented way to create/expand policies + templates for basic polices | TBD | TBD | Pending protoEMDS Final Stack assessment. |
+| No out-of-the-box policies | Not selected | [`POL-01`](./images/policy-coverage-summary.md) | Multiple configured policy classes are available. |
+| Policies only available from a library | Not selected | [`POL-01`](./images/policy-coverage-summary.md) | The connector evaluates registered ODRL functions in the runtime. |
+| Partial out-of-the-box policies | Not selected | [`POL-01`](./images/policy-coverage-summary.md) | Coverage exceeds only a partial single-policy implementation. |
+| Full set of out-of-the-box policies | 3 | [`ENF-01`, `ENF-02`](./images/evidence-manifest.md) | The essential allow, participant/role-like, location, purpose, and interval classes are covered through built-in ODRL or configured evaluators. |
+| Documented way to create/expand policies | +1 | [`EXT-01`](./images/evidence-manifest.md) | New operands require a registered evaluator and connector extension deployment. |
+| Documented way to create/expand policies + templates for basic policies | +2 | [`POL-01`](./images/policy-coverage-summary.md) | Reusable templates cover unrestricted use, spatial restrictions, and date-time restrictions. |
 
-**Functional Suitability Quality Metric:** TBD
+The rubric result is capped at the maximum score: `3 + 2 = 5`, therefore **4**.
+
+**Functional Suitability Quality Metric: 4**
 
 #### Notes
 
-This result introduces an **protoEMDS Final Stack** perspective for the existing test `5.2.1.1` under the KPI1 area **Usage control enforcement**.
+The configured policy behavior, evaluation plans, and selected custom evaluator are **Score input** for `5.2.1.1`.
 
-This result should not be interpreted as part of the original Phase 1 / Phase 2 stack-comparison campaign. It is intended as an integration phase assessment of the current EMDS final technical infrastructure.
+Policy CRUD and administrative assignment are a **Handoff** to tests `2.1.3.1` and `2.2.2.1`. Negotiation-time claims and service-agreement coverage belong to test `4.2.1.3`.
 
-The assessment should be completed using consolidated technical evidence, such as endpoint responses, logs, screenshots, Postman/curl executions, GitHub issues, pull requests, repository references, deployment status or confirmation from the relevant component owner.
+The assessed enforcement boundary is the connector's policy decision for catalogue, negotiation, or transfer scope. Persistent consumer-side control after a file has been delivered, such as automatic deletion or monitoring in an external storage system, requires a separate Policy Enforcement Point and is not claimed as connector functionality in this result.
 
-This result file was generated from the local `test.md` and, where available, the local `result_edc_vc.md` structure. EDC+VC-specific evidence, values and scores were intentionally not reused.
-
+This result is part of the integration phase assessment of the current EMDS final technical infrastructure. It does not replace historical Phase 1 / Phase 2 stack-comparison results.
 
