@@ -6,8 +6,6 @@
 
 #### Environment
 
-This section identifies the technical context in which the protoEMDS Final Stack assessment is performed.
-
 | Field | Value |
 | --- | --- |
 | Assessment context | Integration phase assessment of the EMDS final technical infrastructure |
@@ -19,69 +17,70 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | ISO/IEC 25010 mapping | Functional suitability, Security |
 | Owner (tentative) | Alessio (Cefriel) / Delia M. (NTT DATA) |
 | Reviewer | Alessio |
-| Deployment model assessed | TBD |
-| Target environment | TBD |
-| EDC version / release | TBD |
-| Connector deployment reference | TBD |
-| Assessment evidence | TBD |
+| Deployment model assessed | Managed onboarding service with CaaS connector integration |
+| Target environment | protoEMDS onboarding portal and participant connector |
+| EDC version / release | `emds-edc-connector` build `9916cc5`, based on Eclipse EDC 0.10.0 |
+| Connector deployment reference | Managed portal and participant connector workflow documented in the integration assessment |
+| Assessment evidence | [`images/evidence-manifest.md`](./images/evidence-manifest.md) |
 
-The assessment should be completed using the deployment model for which evidence is realistically available. It is not mandatory to execute the same test in both CaaS and on-premise environments.
-
-If only one deployment model is assessed, the other one should be marked as `Not assessed`.
+Only the managed integration path is assessed. No on-premise onboarding result is used for this score.
 
 #### Tested quality metric and method
 
-This result reuses the existing stack-agnostic test definition in `test.md` and adds an protoEMDS Final Stack integration-assessment perspective.
+This result reuses the stack-agnostic `test.md` scope and evaluates the customization needed to enter participant metadata in the online onboarding facility. Historical EDC+VC and FIWARE scores are not reused.
 
-It does not replace the historical stack-specific result files, such as `result_edc_vc.md` or `result_fiware.md`.
-
-The quality metric, expected output and comparative criteria remain those defined by the original test. This result file should only capture the evidence and assessment outcome for the selected protoEMDS Final Stack deployment.
+The assessment separates metadata onboarding from the full credential lifecycle. Approval, connector metadata, and the credential-subject output are score input for this test. Issuance, presentation, verification, renewal, expiration, and revocation remain in the owning credential-lifecycle test.
 
 #### Test-specific assessment scope
 
-If an onboarding online facility is provided, evaluate the level of customisation required to input participants’ metadata.
+Evaluate whether the onboarding facility provides well-defined participant inputs and produces standardized information usable for the participant profile with limited deployment-specific customization.
 
 #### Expected Output
 
-**The expected output of this test is to evaluate the level of customization required to input participants' metadata if an onboarding online facility is provided.**
+A successful result exposes a participant record, required connector metadata, an approval state, and an action that starts the technical credential workflow. The resulting credential-subject structure uses consistent participant fields, including legal name, website, data-space identifier, and participant type.
 
 ### Results
 
 #### Assessment
 
-Pending.
+**Assessment: Successful - Full Coverage.**
 
-The assessment should be completed once consolidated technical evidence is available for the protoEMDS Final Stack deployment.
+The applicant provides the required documents and connector information. The catalogue operator checks eligibility, the Governance Authority records the admission decision, and the approved participant record becomes available in the onboarding portal.
 
-The result should clearly indicate which deployment model was assessed. It is acceptable to assess only one deployment model if evidence for the other deployment model is not available.
+The approved record exposes the participant's connector name, connector version, and a credential-request action. These values are represented directly in the portal instead of requiring a participant-specific UI extension or manual field mapping.
+
+![Approved participant record with connector metadata and credential request](./images/1.2.1.1-approved-participant-record.jpg)
+
+The returned credential subject uses standardized participant metadata: legal name, website, data-space identifier, and participant type. The structured response provides a consistent handoff from the onboarding profile to the identity-management workflow.
+
+![Returned credential subject with standardized participant metadata](./images/1.2.1.1-credential-subject-metadata.jpg)
+
+The technical operating flow separates governance approval from credential operations. After approval, Identity Hub Management assembles the credential claims and requests signing through the configured issuer. The resulting credential is stored separately in the participant Identity Hub. This operating separation makes the onboarding decision, technical request, and participant identity record independently reviewable.
 
 #### Deployment model assessed
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | TBD | TBD | Complete this row only if evidence is collected from the IONOS-managed deployment. Otherwise mark as `Not assessed`. |
-| On-premise deployment | TBD | TBD | Complete this row only if evidence is collected from an on-premise or locally managed deployment. Otherwise mark as `Not assessed`. |
+| Managed onboarding service / CaaS integration | Assessed and successful | [`UI-01`, `API-01`, `TECH-01`](./images/evidence-manifest.md) | The approved participant record exposes connector metadata and a credential-request action; the returned subject contains standardized participant fields. |
+| On-premise deployment | Not assessed | N/A | No on-premise onboarding evidence is used for this score. |
 
 #### Measured results
 
-| **Criterion** | **Description** | **Score (0-4)** | **Explanation** |
-|------------------------------|------------------------------------------------------------------------------------------|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Functional Completeness** | TBD | TBD | TBD |
-| **Functional Correctness** | TBD | TBD | TBD |
-| **Functional Appropriateness** | TBD | TBD | TBD |
+| **Criterion** | **Score (0-4)** | **Explanation** |
+| --- | ---: | --- |
+| **Functional Completeness** | 4 | The online facility represents the participant approval state, connector metadata, credential request, and standardized profile output. |
+| **Functional Correctness** | 4 | The approved record and returned credential subject use consistent participant and connector identifiers and fields. |
+| **Functional Appropriateness** | 4 | The participant metadata is entered and reviewed through one managed onboarding flow and handed to identity services without participant-specific UI customization. |
 
-**For more details, refer to the [IdentityHub API documentation](https:** TBD
-**Overall Calculation:** TBD
-**Functional Suitability Quality Metric Score:** TBD
+**Overall Calculation:** `(4 + 4 + 4) / 3 = 4`
+
+**Functional Suitability Quality Metric Score: 4**
 
 #### Notes
 
-This result introduces an **protoEMDS Final Stack** perspective for the existing test `1.2.1.1` under the KPI1 area **Participant onboarding / identity**.
+Participant approval, connector metadata, and the standardized credential-subject response are **Score input** for `1.2.1.1`.
 
-This result should not be interpreted as part of the original Phase 1 / Phase 2 stack-comparison campaign. It is intended as an integration phase assessment of the current EMDS final technical infrastructure.
+The onboarding-to-identity operating flow is **Supplementary evidence**. Credential issuance, presentation, verification, renewal, expiration, and revocation are a **Handoff** to [test `1.3.1.5`](../../../certification/identity_and_credentials_issuance/test_1_3_1_5/test.md).
 
-The assessment should be completed using consolidated technical evidence, such as endpoint responses, logs, screenshots, Postman/curl executions, GitHub issues, pull requests, repository references, deployment status or confirmation from the relevant component owner.
-
-This result file was generated from the local `test.md` and, where available, the local `result_edc_vc.md` structure. EDC+VC-specific evidence, values and scores were intentionally not reused.
-
+This result is part of the integration phase assessment of the current EMDS final technical infrastructure. It does not replace historical Phase 1 / Phase 2 stack-comparison results.
 
