@@ -17,8 +17,8 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | Existing test ID | [2.1.3.1](test.md)  |
 | Level | Technical |
 | ISO/IEC 25010 mapping | Security, Maintainability |
-| Owner (tentative) | Daniel Ortega - Eurecat |
-| Reviewer | TBD |
+| Owner (tentative) | Daniel Ortega (Eurecat) |
+| Reviewer | Wilhelm (Fraunhofer) |
 | Deployment model assessed | On-premise and managed with Docker Compose |
 | Target environment | On-premise |
 | EDC version / release | EDC 0.10.0. |
