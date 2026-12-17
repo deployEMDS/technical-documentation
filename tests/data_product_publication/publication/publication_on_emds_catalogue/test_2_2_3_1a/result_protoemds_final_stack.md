@@ -209,20 +209,5 @@ remains TBD for a separate assessment.
 
 ### Results: protoEMDS Federated Catalogue
 
-#### Assessment
-
-On 2026-12-02, we tested the signed-in protoEMDS Federated Catalogue
-with the Flanders CaaS deployment. We allowed up to 15 minutes for each
-change because the catalogue refresh interval was unknown.
-
-We used the same disposable product for this test and the
-[existing-asset test](../test_2_2_3_1b/result_protoemds_final_stack.md#results-protoemds-federated-catalogue).
-We checked that the asset was not listed before publishing it. We did not
-test visibility controls (`2.2.3.1C`) because we had not verified the
-required policies and identities.
-
-**Functional Suitability Quality Metric (federated catalogue):** 4
-(Full Coverage). The new product was absent before creation and appeared in
-the federated catalogue after publication. Its title, description and connector details
-matched the source. No custom development was needed. The connector-only
-score is unchanged.
+See [2.2.5.7: Publishing a new offer](https://github.com/deployEMDS/technical-documentation/blob/main/tests/data_product_publication/publication/publication_on_federated_data_spaces/test_2_2_5_7/result_protoemds_final_stack.md#publishing-a-new-offer)
+for the federated catalogue observations and score for this check.

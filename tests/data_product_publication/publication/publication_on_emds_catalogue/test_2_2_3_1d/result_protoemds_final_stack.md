@@ -189,22 +189,5 @@ remains TBD for a separate assessment.
 
 ### Results: protoEMDS Federated Catalogue
 
-#### Assessment
-
-On 2026-12-02, we withdrew the disposable Provider A offer from the
-[publication test](../test_2_2_3_1b/result_protoemds_final_stack.md#results-protoemds-federated-catalogue)
-by deleting only its test contract in **Contract Definitions**. The next
-source catalogue request no longer listed the offer, but **Assets** still
-showed the test asset.
-
-A fresh search in the federated catalogue still found the offer shortly
-after withdrawal. By the five-minute check, the same search showed
-`No results found`.
-
-We then deleted the test asset and policy. No pre-existing resources were
-changed.
-
-**Functional Suitability Quality Metric (federated catalogue):** 4
-(Full Coverage). Removing the exact-ID contract withdrew the offering at
-both catalogues without deleting the source asset or making a separate
-change in the federated catalogue. The connector-only score is unchanged.
+See [2.2.5.7: Withdrawing an offer](https://github.com/deployEMDS/technical-documentation/blob/main/tests/data_product_publication/publication/publication_on_federated_data_spaces/test_2_2_5_7/result_protoemds_final_stack.md#withdrawing-an-offer)
+for the federated catalogue observations and score for this check.
