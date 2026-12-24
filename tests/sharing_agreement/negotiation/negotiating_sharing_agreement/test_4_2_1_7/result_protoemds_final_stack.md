@@ -6,8 +6,6 @@
 
 #### Environment
 
-This section identifies the technical context in which the protoEMDS Final Stack assessment is performed.
-
 | Field | Value |
 | --- | --- |
 | Assessment context | Integration phase assessment of the EMDS final technical infrastructure |
@@ -19,65 +17,74 @@ This section identifies the technical context in which the protoEMDS Final Stack
 | ISO/IEC 25010 mapping | Reliability, Maintainability |
 | Owner (tentative) | Carlos (i2CAT) |
 | Reviewer | Carlos |
-| Deployment model assessed | TBD |
-| Target environment | TBD |
-| EDC version / release | TBD |
-| Connector deployment reference | TBD |
-| Assessment evidence | TBD |
+| Deployment model assessed | CaaS / IONOS-managed deployment |
+| Target environment | IONOS-managed Kubernetes; connector namespace and shared observability stack |
+| EDC version / release | `emds-edc-connector` build `9916cc5`, based on Eclipse EDC 0.10.0 |
+| Connector deployment reference | Managed deployment baseline; provider Control Plane, Data Plane, Identity Hub, STS, OpenTelemetry Collector, Jaeger, and Elasticsearch observed |
+| Assessment evidence | [`images/evidence-manifest.md`](./images/evidence-manifest.md) |
 
-The assessment should be completed using the deployment model for which evidence is realistically available. It is not mandatory to execute the same test in both CaaS and on-premise environments.
-
-If only one deployment model is assessed, the other one should be marked as `Not assessed`.
+Only the managed CaaS deployment is assessed. The on-premise deployment is `Not assessed`.
 
 #### Tested quality metric and method
 
-This result reuses the existing stack-agnostic test definition in `test.md` and adds an protoEMDS Final Stack integration-assessment perspective.
+This result reuses the stack-agnostic `test.md` criteria. It evaluates whether connector logs expose the sharing-agreement state progression and whether those events are emitted in a standardized, correlatable observability format.
 
-It does not replace the historical stack-specific result files, such as `result_edc_vc.md` or `result_fiware.md`.
-
-The quality metric, expected output and comparative criteria remain those defined by the original test. This result file should only capture the evidence and assessment outcome for the selected protoEMDS Final Stack deployment.
+The final-stack connector is instrumented through the OpenTelemetry Java agent. Traces are exported over OTLP/gRPC to the shared collector, which filters health-check and database spans and forwards the remaining spans to Jaeger. Elasticsearch provides persistent trace storage.
 
 #### Test-specific assessment scope
 
-Verify that the system outputs logs detailing the sharing agreement process. Rank higher if the logs provide business information under a standard format.
+Verify that the system outputs logs detailing the sharing-agreement process. A higher rank applies when the evidence includes business/process information in a standard format that supports correlation across services.
 
 #### Expected Output
 
-The test aims to verify that the system generates logs detailing the sharing agreement process. A higher rank will be given if these logs include business information in a standardized format.
+The expected evidence is:
+
+- connector logs with named sharing-agreement or contract-negotiation states;
+- correlated DSP request, agreement, verification, and finalization events;
+- a distributed trace spanning the Control Plane, Identity Hub, and token service;
+- OpenTelemetry-based span names, timing, and service relationships suitable for standard tooling;
+- persistent observability storage for later inspection.
 
 ### Results
 
 #### Assessment
 
-Pending.
+**Assessment: Successful - Full Coverage.**
 
-The assessment should be completed once consolidated technical evidence is available for the protoEMDS Final Stack deployment.
+The consumer connector recorded the complete negotiation progression from `INITIAL` and `REQUESTING` through `REQUESTED`, `AGREED`, `VERIFYING`, `VERIFIED`, and `FINALIZED`. The provider connector recorded `REQUESTED`, agreement creation, `AGREED`, verification, finalization, and `FINALIZED`. Both sides retained a process identifier and DSP message events, allowing the same sharing-agreement process to be correlated end to end. See the [sanitized log summary](./images/contract-negotiation-log-summary.md).
 
-The result should clearly indicate which deployment model was assessed. It is acceptable to assess only one deployment model if evidence for the other deployment model is not available.
+The distributed trace adds standardized OpenTelemetry context to the connector log sequence. It shows one correlated HTTP contract-negotiation operation across the Control Plane, Identity Hub, and STS. The trace contains service names, operation names, parent-child relationships, durations, and 40 spans, allowing the processing sequence and cross-service timing to be inspected in Jaeger.
+
+![Correlated OpenTelemetry trace for the contract-negotiation process](./images/4.2.1.7-contract-negotiation-trace.jpg)
+
+The shared observability pipeline uses OTLP/gRPC from the connector to the OpenTelemetry Collector and exports the filtered trace stream to Jaeger. Elasticsearch is available as the persistent trace store. The standardized instrumentation and the detailed state logs together provide complete traceability for the assessed sharing-agreement process.
+
+The current live inventory showed Kibana not ready at observation time. This is a supplementary dashboard-availability issue; it did not invalidate the captured connector logs, collector configuration, Jaeger trace, or Elasticsearch persistence evidence used for this score.
 
 #### Deployment model assessed
 
 | Deployment model | Status | Evidence | Consolidated assessment |
 | --- | --- | --- | --- |
-| CaaS / IONOS-managed deployment | TBD | TBD | Complete this row only if evidence is collected from the IONOS-managed deployment. Otherwise mark as `Not assessed`. |
-| On-premise deployment | TBD | TBD | Complete this row only if evidence is collected from an on-premise or locally managed deployment. Otherwise mark as `Not assessed`. |
+| CaaS / IONOS-managed deployment | Assessed and successful | [`TRACE-01`, `LOG-01`, `ENV-01`](./images/evidence-manifest.md) | Full connector state logging and a standardized distributed trace were available for the completed sharing-agreement process. |
+| On-premise deployment | Not assessed | N/A | No on-premise observability evidence is used for this score. |
 
 #### Measured results
 
-| Requirement | Measured KPI | Evidence | Notes |
+| **Criteria** | Measured KPI | Evidence | Notes |
 | --- | ---: | --- | --- |
-| Test-specific requirement from `test.md` | TBD | TBD | Pending protoEMDS Final Stack assessment. |
+| **No Coverage:** No logging is available for the sharing-agreement process. | Not selected | [`LOG-01`](./images/contract-negotiation-log-summary.md) | Consumer and provider process states were recorded. |
+| **Minimal Coverage:** Basic logging exists but lacks useful detail. | Not selected | [`LOG-01`](./images/contract-negotiation-log-summary.md) | The evidence contains named states and DSP events, not only generic messages. |
+| **Partial Coverage:** Some process stages are logged, with significant gaps. | Not selected | [`LOG-01`](./images/contract-negotiation-log-summary.md) | Request, agreement, verification, and finalization are present. |
+| **Significant Coverage:** Most process stages are logged and traceable, with minor gaps. | Not selected | [`TRACE-01`](./images/4.2.1.7-contract-negotiation-trace.jpg) | The standardized distributed trace closes the remaining cross-service visibility gap. |
+| **Full Coverage:** Detailed, standardized logging and traceability cover the complete sharing-agreement process. | 4 | [`TRACE-01`, `LOG-01`, `ENV-01`](./images/evidence-manifest.md) | Both connector state sequences and the correlated OTLP/Jaeger trace were retained and inspectable. |
 
-**Functional Suitability Quality Metric:** TBD
+**Functional Suitability Quality Metric: 4**
 
 #### Notes
 
-This result introduces an **protoEMDS Final Stack** perspective for the existing test `4.2.1.7` under the KPI1 area **Observability / logging**.
+The connector state logs and correlated OpenTelemetry trace are **Score input** for `4.2.1.7`.
 
-This result should not be interpreted as part of the original Phase 1 / Phase 2 stack-comparison campaign. It is intended as an integration phase assessment of the current EMDS final technical infrastructure.
+The current workload state and Kibana availability are **Supplementary evidence**. The existence of a trace alone is owned by [test `4.2.3.2`](../../refusal_or_registration_of_sharing_agreement/test_4_2_3_2/test.md); TLS and connector authentication are owned by [test `4.2.1.6`](../test_4_2_1_6/test.md).
 
-The assessment should be completed using consolidated technical evidence, such as endpoint responses, logs, screenshots, Postman/curl executions, GitHub issues, pull requests, repository references, deployment status or confirmation from the relevant component owner.
-
-This result file was generated from the local `test.md` and, where available, the local `result_edc_vc.md` structure. EDC+VC-specific evidence, values and scores were intentionally not reused.
-
+This result is part of the integration phase assessment of the current EMDS final technical infrastructure. It does not replace historical Phase 1 / Phase 2 stack-comparison results.
 
